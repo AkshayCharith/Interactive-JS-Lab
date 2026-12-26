@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusBite | Interactive JavaScript Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home"><span class="brand-mark">CC</span>Campus<span class="accent">Bite</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#variables">Variables</a><a href="#functions">Functions</a>
+    <a href="#events">Events</a><a href="#triggers">Triggers</a><a href="#popups">Popups</a><a href="#menu">Food Menu</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow">FRESH • FAST • CAMPUS-FRIENDLY</p>
+    <h1>Good food. Busy days.<br><span class="accent">Sorted on campus.</span></h1>
+    <p>A quick stop for the food you love between classes. Browse the canteen menu, add your favourites and try a sample order.</p>
+    <div class="actions"><a class="btn primary" href="#menu">Explore Menu</a><button class="btn outline" id="welcomeBtn">Say Hello</button></div>
+    <div class="stats"><div><b>05+</b><small>Fresh choices</small></div><div><b>24/7</b><small>Good vibes</small></div><div><b>100%</b><small>Campus energy</small></div></div>
+  </div>
+  <div class="hero-art"><div class="orbit"></div><div class="plate">🍛</div><div class="float top">🥤 Fresh juice</div><div class="float bottom">⚡ Quick bites</div></div>
+</section>
+
+<section class="section" id="variables">
+  <div class="heading"><p class="eyebrow">MODULE 1</p><h2>JavaScript <span>Variables &amp; Scope</span></h2><p>Explore var, let, const and the four common scope types.</p></div>
+  <div class="grid two">
+    <article class="panel"><h3>Variable declarations</h3><p>Click to view examples of <code>var</code>, <code>let</code> and <code>const</code> in the console.</p><button class="btn primary" id="variableBtn">Explore Variables</button></article>
+    <article class="panel"><h3>Types of scope</h3><ul><li><b>Global:</b> accessible throughout its script scope.</li><li><b>Function:</b> available only inside its function.</li><li><b>Block:</b> let and const stay inside the block.</li><li><b>Lexical:</b> inner functions can access outer variables.</li></ul><button class="btn secondary" id="scopeBtn">Explore Scope</button></article>
+  </div>
+  <p class="output" id="variableOutput" aria-live="polite">Results appear here. Open Developer Tools → Console to see console.log() output.</p>
+</section>
+
+<section class="section soft" id="functions">
+  <div class="heading"><p class="eyebrow">MODULE 2</p><h2>JavaScript <span>Functions</span></h2><p>Execute different function styles and see their results.</p></div>
+  <div class="function-grid">
+    <button class="function-card" data-function="declaration"><b>01 · Function Declaration</b><small>Calculate item total</small></button>
+    <button class="function-card" data-function="expression"><b>02 · Function Expression</b><small>Calculate GST</small></button>
+    <button class="function-card" data-function="arrow"><b>03 · Arrow Function</b><small>Calculate discount</small></button>
+    <button class="function-card" data-function="anonymous"><b>04 · Anonymous Function</b><small>Event callback</small></button>
+    <button class="function-card" data-function="iife"><b>05 · IIFE</b><small>Initialize application</small></button>
+    <button class="function-card" data-function="parameters"><b>06 · Parameters &amp; Return</b><small>Calculate sample bill</small></button>
+  </div>
+  <p class="output" id="functionOutput" aria-live="polite">Choose a function demonstration.</p>
+</section>
+
+<section class="section" id="events">
+  <div class="heading"><p class="eyebrow">MODULE 3</p><h2>JavaScript <span>Events</span></h2><p>Try mouse, keyboard and form events.</p></div>
+  <div class="grid two">
+    <article class="panel"><h3>Mouse events</h3><button class="event-target" id="mouseTarget">Hover, click or double-click me</button><p class="hint">Uses mouseover, mouseout, click and dblclick.</p></article>
+    <article class="panel"><h3>Keyboard events</h3><label for="keyboardInput">Type something</label><input id="keyboardInput" placeholder="Press any key..."><p class="output compact" id="keyOutput">Last key: —</p></article>
+    <article class="panel"><h3>Live search / input event</h3><label for="demoSearch">Search food names</label><input id="demoSearch" placeholder="Try biryani or juice"><p class="output compact" id="searchOutput">Matching items appear here.</p></article>
+    <article class="panel"><h3>Form, focus and blur</h3><form id="demoForm"><label for="demoName">Your name</label><input id="demoName" required placeholder="Enter your name"><button class="btn primary" type="submit">Test Submit Event</button></form><p class="hint" id="formOutput">Focus the field, then move away to test focus and blur.</p></article>
+  </div>
+</section>
+
+<section class="section soft" id="triggers">
+  <div class="heading"><p class="eyebrow">MODULE 4</p><h2>Event Triggers &amp; <span>Handling</span></h2><p>Compare event handling methods and trigger events programmatically.</p></div>
+  <div class="grid two">
+    <article class="panel"><h3>Event handling methods</h3><button class="btn primary" id="domPropertyBtn">DOM Event Property</button><button class="btn secondary" id="listenerBtn">addEventListener()</button><button class="btn ghost" id="removeListenerBtn">Remove Listener</button><p class="hint">Inline event handling is demonstrated below.</p><button class="btn outline" onclick="inlineEventDemo()">Inline Event Demo</button></article>
+    <article class="panel"><h3>Programmatic event triggers</h3><button class="btn primary" id="triggerBtn">Trigger Event</button><button class="btn secondary" id="autoAddBtn">Auto Add to Cart</button><button class="btn outline" id="customEventBtn">Generate Custom Event</button><p class="hint">Watch the message below and the cart notification.</p></article>
+  </div>
+  <p class="output" id="triggerOutput" aria-live="polite">Event demonstrations are reported here.</p>
+</section>
+
+<section class="section" id="popups">
+  <div class="heading"><p class="eyebrow">MODULE 5</p><h2>JavaScript <span>Popup Boxes</span></h2><p>Use alert(), confirm() and prompt() through buttons.</p></div>
+  <div class="popup-row"><button class="btn primary" id="alertBtn">Alert Box</button><button class="btn secondary" id="confirmBtn">Confirm Order</button><button class="btn outline" id="promptBtn">Enter Customer Name</button></div>
+  <p class="output" id="popupOutput" aria-live="polite">Popup results appear here.</p>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="heading"><p class="eyebrow">THE CANTEEN MENU</p><h2>Pick your <span>favourites.</span></h2><p>Choose from freshly prepared campus favourites.</p></div>
+  <div class="menu-layout">
+    <div><div class="toolbar"><input type="search" id="foodSearch" placeholder="Search the menu..." aria-label="Search menu"><span id="menuCount">5 items</span></div>
+      <div class="food-grid" id="foodGrid">
+        <article class="food-card" data-name="Veg Fried Rice" data-price="80"><div class="food-emoji">🍚</div><div class="food-info"><small>POPULAR</small><h3>Veg Fried Rice</h3><p>Wok-tossed rice with fresh vegetables.</p><div class="food-bottom"><b>₹80</b><button class="add-btn" data-add="Veg Fried Rice">+ Add</button></div></div></article>
+        <article class="food-card" data-name="Chicken Biryani" data-price="150"><div class="food-emoji">🍛</div><div class="food-info"><small>CHEF'S PICK</small><h3>Chicken Biryani</h3><p>Fragrant rice layered with spices.</p><div class="food-bottom"><b>₹150</b><button class="add-btn" data-add="Chicken Biryani">+ Add</button></div></div></article>
+        <article class="food-card" data-name="Masala Dosa" data-price="60"><div class="food-emoji">🥞</div><div class="food-info"><small>CLASSIC</small><h3>Masala Dosa</h3><p>Crispy dosa with potato masala.</p><div class="food-bottom"><b>₹60</b><button class="add-btn" data-add="Masala Dosa">+ Add</button></div></div></article>
+        <article class="food-card" data-name="Sandwich" data-price="50"><div class="food-emoji">🥪</div><div class="food-info"><small>QUICK BITE</small><h3>Sandwich</h3><p>Toasted bread with a tasty filling.</p><div class="food-bottom"><b>₹50</b><button class="add-btn" data-add="Sandwich">+ Add</button></div></div></article>
+        <article class="food-card" data-name="Fresh Juice" data-price="40"><div class="food-emoji">🧃</div><div class="food-info"><small>REFRESHING</small><h3>Fresh Juice</h3><p>A cool and refreshing fruit drink.</p><div class="food-bottom"><b>₹40</b><button class="add-btn" data-add="Fresh Juice">+ Add</button></div></div></article>
+      </div><p class="empty hidden" id="noFood">No food items match your search.</p>
+    </div>
+    <aside class="cart-panel" id="cart">
+      <div class="cart-heading"><div><small>YOUR SELECTION</small><h3>Shopping Cart <span id="cartCount">(0)</span></h3></div><span>🛒</span></div>
+      <div id="cartItems" class="cart-items"><p class="cart-empty">Your cart is empty. Add something delicious!</p></div>
+      <div class="bill-lines"><div><span>Subtotal</span><b id="subtotal">₹0.00</b></div><div><span>GST (5%)</span><b id="gst">₹0.00</b></div><div><span>Discount (10%)</span><b id="discount">−₹0.00</b></div><div class="bill-total"><span>Total</span><b id="grandTotal">₹0.00</b></div></div>
+      <button class="btn primary checkout" id="placeOrderBtn">Place Order</button><p class="cart-note">Demo checkout only — no payment is collected.</p><p class="order-message" id="orderMessage" aria-live="polite"></p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer><a class="brand" href="#home">Campus<span class="accent">Bite</span></a><p>WT Lab Task 03 • Interactive JavaScript Web Page</p><a href="#home">Back to top ↑</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
